@@ -45,3 +45,10 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Project structure
+
+- The site is one landing page: `src/routes/index.tsx` composes section components from `src/components/site/`; in-page navigation uses hash anchors. Why: the owner asked for a single scrolling landing page.
+- Business details (contact channels, purchase link, nav) live in `src/lib/site-config.ts`; an empty value renders a neutral "coming soon" note. Why: one place to change them, no made-up details.
+- Brand colours, gradients and shadows are tokens in `src/styles.css` (`ink*`, `brand-*`, `bg-cta-gradient`); components never hard-code colours.
+- Contact form: rules in `src/lib/contact.ts` (shared by form and server), saved by `src/lib/contact.server.ts` into `contact_submissions` with the admin client, then `notifyOwner`. Visitors have no direct table access.
